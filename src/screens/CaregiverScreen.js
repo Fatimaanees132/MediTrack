@@ -1,0 +1,16 @@
+import React from "react";
+import { View,Text,StyleSheet,Pressable } from "react-native";
+import { COLORS as C } from "../constants/theme";
+import { formatTime,formatDate } from "../utils";
+import { Page,Heading,Card,SectionTitle,Pill,Icon } from "../components/UI";
+export default function CaregiverScreen({onBack,medicines,history}) {
+ const taken=history.filter(h=>h.status==="Taken").length, missed=history.filter(h=>h.status==="Missed").length;
+ return <Page><Heading title="Caregiver dashboard" subtitle="Connected patient · Read-only view" onBack={onBack}/>
+  <Card style={s.patient}><View style={s.avatar}><Text style={{color:C.white,fontWeight:"900"}}>F</Text></View><View style={{flex:1}}><Text style={s.name}>Fatima Anees</Text><Text style={s.meta}>Connected patient · Demo profile</Text></View><Pill text="Connected" tone="green"/></Card>
+  <View style={s.hero}><View style={{flex:1,minWidth:0}}><Text style={s.eyebrow}>DOSE SUMMARY</Text><Text style={s.heroTitle}>Patient care overview</Text><Text style={s.heroSub}>{taken} taken · {missed} missed in demo records</Text></View><View style={s.circle}><Text style={s.percent}>{history.length?Math.round(taken/history.length*100):0}%</Text><Text style={s.caption}>TAKEN</Text></View></View>
+  <SectionTitle title="Medicine schedule"/><Card>{medicines.map((m,i)=><View key={m.id} style={[s.row,i<medicines.length-1&&s.border]}><View style={{flex:1}}><Text style={s.name}>{m.name}</Text><Text style={s.meta}>{m.dosage} · {formatTime(m.time)}</Text></View><Pill text="Scheduled" tone="ochre"/></View>)}</Card>
+  <SectionTitle title="Recent dose activity"/><Card>{history.slice(0,5).map((h,i)=><View key={h.id} style={[s.row,i<Math.min(history.length,5)-1&&s.border]}><View style={{flex:1}}><Text style={s.name}>{h.name}</Text><Text style={s.meta}>{formatDate(h.date)} · {formatTime(h.time)}</Text></View><Pill text={h.status} tone={h.status==="Taken"?"green":"red"}/></View>)}</Card>
+  <View style={s.notice}><Icon name="eye-outline" color={C.teal}/><Text style={s.meta}>Read-only access: caregivers can view the patient's medicines and dose history but cannot edit or remove records.</Text></View>
+ </Page>;
+}
+const s=StyleSheet.create({patient:{flexDirection:"row",alignItems:"center",gap:10},avatar:{width:42,height:42,borderRadius:21,backgroundColor:C.teal,alignItems:"center",justifyContent:"center"},name:{fontSize:13,fontWeight:"800",color:C.ink},meta:{fontSize:10,color:C.muted,marginTop:4},hero:{backgroundColor:C.teal,borderRadius:20,padding:17,flexDirection:"row",alignItems:"center",gap:8,marginBottom:20,minHeight:120},eyebrow:{fontSize:9,fontWeight:"900",letterSpacing:1,color:"#D5E4E5",marginBottom:8},heroTitle:{fontSize:16,fontWeight:"900",color:C.white},heroSub:{fontSize:10,color:"#D5E4E5",marginTop:5},circle:{width:74,height:74,borderRadius:37,borderWidth:5,borderColor:"#D6A45E",alignItems:"center",justifyContent:"center",flexShrink:0},percent:{fontSize:18,fontWeight:"900",color:C.white},caption:{fontSize:7,fontWeight:"900",color:"#D5E4E5"},row:{flexDirection:"row",alignItems:"center",paddingVertical:12},border:{borderBottomWidth:1,borderBottomColor:C.line},notice:{flexDirection:"row",gap:9,alignItems:"flex-start",paddingHorizontal:5}});
