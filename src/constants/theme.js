@@ -1,0 +1,17 @@
+export const COLORS = {
+  cream: "#F1EADF",
+  paper: "#FBF8F2",
+  dove: "#89848A",
+  teal: "#1D5A6C",
+  tealDark: "#164653",
+  ochre: "#C18A45",
+  charcoal: "#575455",
+  ink: "#29282A",
+  muted: "#8C8985",
+  line: "#E7E0D6",
+  paleTeal: "#E5EFF0",
+  paleOchre: "#F5EBDD",
+  white: "#FFFFFF",
+  green: "#477B68",
+  red: "#B85F58",
+};
